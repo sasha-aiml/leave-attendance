@@ -1,6 +1,6 @@
 # Employee Leave and Attendance Administration System – Backend API
 
-Spring Boot REST API (Java 17, Spring Data JPA, MySQL) for the Angular frontend.
+Spring Boot REST API (Java 17, Spring Data JPA, PostgreSQL) for the Angular frontend.
 It manages **departments, employees, leave types, leave requests and attendance**.
 
 Approval is a status-based process. There is no login or role security (not required by the brief).
@@ -12,15 +12,15 @@ Approval is a status-based process. There is no login or role security (not requ
 | Language / framework | Java 17, Spring Boot 3.2 |
 | Layers | Controller → Service → Repository (Spring Data JPA / Hibernate) |
 | Validation | Jakarta Bean Validation + business rules in the service classes |
-| Database | MySQL 8, InnoDB |
+| Database | PostgreSQL 16 |
 | Build | Maven |
-| Tools | IntelliJ IDEA, MySQL Workbench, Postman, Git/GitHub |
+| Tools | IntelliJ IDEA, pgAdmin/DBeaver, Postman, Git/GitHub |
 
 ## 2. Prerequisites
 
 - JDK 17
 - Maven (or the Maven support bundled with IntelliJ IDEA)
-- MySQL Server 8 and MySQL Workbench
+- PostgreSQL 16
 
 ## 3. Project structure
 
@@ -48,14 +48,25 @@ employee-leave-attendance-api/
 
 ## 4. Database setup
 
-1. Configure the local MySQL credentials in `src/main/resources/application.properties`.
-   This setup uses the existing `bms_leave_db` database and `bms_user` account. Do not commit passwords.
-2. Start the app once. It creates the tables automatically.
-   *(Alternative: run `db/schema.sql` in MySQL Workbench first, then set
-   `spring.jpa.hibernate.ddl-auto=none`.)*
-3. In MySQL Workbench run `db/sample-data.sql` to load demo data.
+1. Start the shared PostgreSQL server:
 
-Data is stored in MySQL and stays after the application restarts.
+   ```powershell
+   Set-Location C:\Sasha\vscode_workspace
+   docker compose -f docker-compose.database.yml up -d
+   ```
+
+   This compose exposes PostgreSQL on `localhost:5432` and creates
+   `leave_attendance_db` for the `user_2` account.
+
+   In DBeaver, use `Asia/Kolkata` as the connection timezone. The server
+   defaults to UTC; `Asia/Calcutta` is not available in this PostgreSQL image.
+
+2. Start the app once. It creates the tables automatically.
+   *(Alternative: run `db/schema.sql` in PostgreSQL first, then set
+   `spring.jpa.hibernate.ddl-auto=none`.)*
+3. Run `db/sample-data.sql` in PostgreSQL to load demo data.
+
+Data is stored in PostgreSQL and stays after the application restarts.
 
 ## 5. Run
 
